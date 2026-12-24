@@ -8,31 +8,31 @@
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
   :root {
-    --bg: #0d0d0d;
-    --bg2: #141414;
-    --card: #1a1a1a;
+    --bg: #0a0a0f;
+    --bg2: #0f0f1a;
+    --card: #13131f;
     --accent: #7c3aed;
     --accent2: #a855f7;
     --pink: #ec4899;
     --cyan: #06b6d4;
     --text: #f0f0f0;
-    --muted: #888;
-    --border: rgba(124,58,237,0.2);
+    --muted: #666;
+    --border: rgba(124,58,237,0.25);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
 
-  /* КАСТОМНЫЙ КУРСОР */
+  /* КУРСОР */
   .cursor {
-    width: 22px; height: 22px;
+    width: 24px; height: 24px;
     border: 2px solid var(--accent2);
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
     z-index: 9999;
-    transition: width 0.2s, height 0.2s, border-color 0.2s, background 0.2s;
+    transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s;
     transform: translate(-50%, -50%);
     mix-blend-mode: difference;
   }
@@ -45,56 +45,51 @@
     z-index: 9999;
     transform: translate(-50%, -50%);
   }
-  .cursor.hovered {
-    width: 48px; height: 48px;
-    border-color: var(--pink);
-    background: rgba(236,72,153,0.1);
-  }
+  .cursor.hovered { width: 56px; height: 56px; border-color: var(--pink); background: rgba(236,72,153,0.08); }
 
   /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0;
     z-index: 1000;
-    padding: 20px 60px;
+    padding: 24px 60px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     transition: all 0.4s;
   }
   nav.scrolled {
-    background: rgba(13,13,13,0.92);
-    backdrop-filter: blur(20px);
-    padding: 14px 60px;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(24px);
+    padding: 16px 60px;
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 22px; font-weight: 700;
     color: var(--text);
     text-decoration: none;
     letter-spacing: -0.5px;
   }
   .nav-logo span { color: var(--accent2); }
-  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
   .nav-links a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 13px; font-weight: 500;
     letter-spacing: 0.5px;
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--text); }
   .nav-btn {
-    background: var(--accent) !important;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
     color: white !important;
-    padding: 9px 22px;
+    padding: 10px 24px !important;
     border-radius: 8px;
-    font-weight: 600 !important;
-    transition: background 0.2s, transform 0.2s !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 20px rgba(124,58,237,0.35);
+    transition: transform 0.2s, box-shadow 0.2s !important;
   }
-  .nav-btn:hover { background: var(--accent2) !important; transform: translateY(-1px); }
+  .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(124,58,237,0.55) !important; color: white !important; }
 
   /* HERO */
   .hero {
@@ -103,34 +98,40 @@
     align-items: center;
     position: relative;
     overflow: hidden;
-    padding: 120px 60px 80px;
+    padding: 130px 60px 80px;
   }
 
-  /* Градиентные пятна */
   .blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
-    animation: blobMove 8s ease-in-out infinite;
+    filter: blur(100px);
+    opacity: 0.12;
+    animation: blobMove 10s ease-in-out infinite;
   }
-  .blob-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: 100px; animation-delay: 0s; }
-  .blob-2 { width: 350px; height: 350px; background: var(--pink); bottom: 0; right: 300px; animation-delay: 2s; }
-  .blob-3 { width: 300px; height: 300px; background: var(--cyan); top: 200px; right: 50px; animation-delay: 4s; }
+  .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -150px; right: 50px; }
+  .blob-2 { width: 400px; height: 400px; background: var(--pink); bottom: -50px; right: 350px; animation-delay: 3s; }
+  .blob-3 { width: 350px; height: 350px; background: var(--cyan); top: 150px; right: 0; animation-delay: 6s; }
   @keyframes blobMove {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(30px, -20px) scale(1.05); }
-    66% { transform: translate(-20px, 15px) scale(0.95); }
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(40px,-30px) scale(1.08); }
+    66% { transform: translate(-25px,20px) scale(0.93); }
   }
 
-  /* Сетка */
   .hero-grid-bg {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
-    background-size: 50px 50px;
+      linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Горизонтальная линия через весь экран */
+  .hero-line {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.15), rgba(236,72,153,0.1), transparent);
+    pointer-events: none;
   }
 
   .hero-inner {
@@ -149,15 +150,15 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(124,58,237,0.12);
+    background: rgba(124,58,237,0.1);
     border: 1px solid var(--border);
     color: var(--accent2);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px; font-weight: 700;
     padding: 7px 16px;
     border-radius: 100px;
-    margin-bottom: 28px;
-    letter-spacing: 1px;
+    margin-bottom: 32px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     opacity: 0;
     animation: fadeUp 0.7s 0.1s forwards;
   }
@@ -166,60 +167,94 @@
     background: #22c55e;
     border-radius: 50%;
     animation: pulse 2s infinite;
+    box-shadow: 0 0 8px #22c55e;
   }
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.4); }
+    50% { opacity: 0.4; transform: scale(1.5); }
   }
 
   .hero h1 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(48px, 6vw, 80px);
+    font-size: clamp(52px, 6.5vw, 88px);
     font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -2px;
-    margin-bottom: 24px;
+    line-height: 1.0;
+    letter-spacing: -3px;
+    margin-bottom: 28px;
     opacity: 0;
     animation: fadeUp 0.7s 0.25s forwards;
   }
   .hero h1 .name-accent {
-    background: linear-gradient(135deg, var(--accent2), var(--pink));
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--pink) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  .hero h1 .line2 { color: var(--muted); font-weight: 300; display: block; font-size: 0.75em; letter-spacing: -1px; margin-top: 4px; }
+  .hero h1 .line2 {
+    color: rgba(255,255,255,0.18);
+    font-weight: 300;
+    display: block;
+    font-size: 0.65em;
+    letter-spacing: -1px;
+    margin-top: 8px;
+  }
 
   .hero-desc {
     color: var(--muted);
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 17px; line-height: 1.75;
     font-weight: 300;
-    max-width: 520px;
-    margin-bottom: 44px;
+    max-width: 500px;
+    margin-bottom: 48px;
     opacity: 0;
     animation: fadeUp 0.7s 0.4s forwards;
   }
-  .hero-desc strong { color: var(--text); font-weight: 500; }
+  .hero-desc strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* ПРОДАЮЩИЕ БУЛЛЕТЫ */
+  .hero-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-bullet {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+  }
+  .hero-bullet .check {
+    width: 20px; height: 20px;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    color: var(--accent2);
+    flex-shrink: 0;
+  }
 
   .hero-btns {
     display: flex;
     gap: 14px;
     flex-wrap: wrap;
     opacity: 0;
-    animation: fadeUp 0.7s 0.55s forwards;
+    animation: fadeUp 0.7s 0.6s forwards;
   }
 
   .btn-glow {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     color: white;
-    padding: 15px 32px;
+    padding: 16px 36px;
     border-radius: 10px;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 14px; font-weight: 700;
     letter-spacing: 0.5px;
-    box-shadow: 0 0 32px rgba(124,58,237,0.4);
+    box-shadow: 0 0 40px rgba(124,58,237,0.45);
     transition: transform 0.2s, box-shadow 0.2s;
     display: inline-block;
     position: relative;
@@ -230,292 +265,453 @@
     position: absolute;
     top: 0; left: -100%;
     width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
     transition: left 0.5s;
   }
   .btn-glow:hover::before { left: 100%; }
-  .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(124,58,237,0.6); }
+  .btn-glow:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(124,58,237,0.65); }
 
   .btn-border {
-    border: 1px solid rgba(255,255,255,0.15);
-    color: var(--text);
-    padding: 15px 32px;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    padding: 16px 36px;
     border-radius: 10px;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: border-color 0.2s, background 0.2s;
+    font-size: 14px; font-weight: 600;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
     display: inline-block;
   }
-  .btn-border:hover { border-color: var(--accent2); background: rgba(124,58,237,0.08); }
+  .btn-border:hover { border-color: var(--accent2); background: rgba(124,58,237,0.08); color: white; }
 
-  /* ФОТО В ГЕРОЕ */
+  /* ФОТО */
   .hero-photos {
     display: flex;
     flex-direction: column;
     gap: 16px;
     opacity: 0;
-    animation: fadeLeft 0.8s 0.6s forwards;
+    animation: fadeLeft 0.9s 0.65s forwards;
   }
   @keyframes fadeLeft {
-    from { opacity: 0; transform: translateX(40px); }
+    from { opacity: 0; transform: translateX(50px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
   .hero-photo-main {
-    width: 260px;
-    height: 320px;
-    border-radius: 20px;
+    width: 270px; height: 330px;
+    border-radius: 24px;
     overflow: hidden;
-    border: 2px solid var(--border);
+    border: 1px solid rgba(124,58,237,0.3);
     position: relative;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,58,237,0.1);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(124,58,237,0.1), 0 0 60px rgba(124,58,237,0.08);
   }
   .hero-photo-main img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
   .hero-photo-main::after {
     content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 60%, rgba(13,13,13,0.4));
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 55%, rgba(10,10,15,0.5));
   }
 
   .hero-photo-small {
-    width: 200px;
-    height: 200px;
-    border-radius: 16px;
+    width: 210px; height: 210px;
+    border-radius: 20px;
     overflow: hidden;
-    border: 2px solid rgba(236,72,153,0.3);
+    border: 1px solid rgba(236,72,153,0.25);
     align-self: flex-end;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   }
   .hero-photo-small img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-  /* Бейдж на фото */
   .photo-badge {
     position: absolute;
-    bottom: 16px; left: 16px;
-    background: rgba(13,13,13,0.85);
-    backdrop-filter: blur(10px);
+    bottom: 18px; left: 18px;
+    background: rgba(10,10,15,0.9);
+    backdrop-filter: blur(16px);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
+    border-radius: 12px;
+    padding: 12px 16px;
     z-index: 2;
-    font-size: 12px;
   }
-  .photo-badge .badge-num { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent2); line-height: 1; }
-  .photo-badge .badge-label { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .photo-badge .badge-num { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--accent2); line-height: 1; }
+  .photo-badge .badge-label { color: var(--muted); font-size: 11px; margin-top: 3px; }
 
-  /* SKILLS TICKER */
+  /* СОЦИАЛЬНОЕ ДОКАЗАТЕЛЬСТВО под фото */
+  .hero-social-proof {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .proof-avatars { display: flex; }
+  .proof-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: linear-gradient(135deg, var(--accent), var(--pink));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    margin-left: -8px;
+  }
+  .proof-avatar:first-child { margin-left: 0; }
+  .proof-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .proof-text strong { color: rgba(255,255,255,0.7); }
+
+  /* TICKER */
   .ticker {
     background: var(--bg2);
-    border-top: 1px solid rgba(255,255,255,0.05);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding: 18px 0;
     overflow: hidden;
     white-space: nowrap;
   }
   .ticker-inner {
     display: inline-flex;
-    gap: 48px;
-    animation: ticker 20s linear infinite;
+    gap: 56px;
+    animation: ticker 22s linear infinite;
   }
   .ticker-item {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px; font-weight: 600;
     color: var(--muted);
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: uppercase;
   }
-  .ticker-item span { color: var(--accent2); font-size: 16px; }
+  .ticker-item span { color: var(--accent2); font-size: 14px; }
   @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* PROJECTS */
-  .projects { padding: 100px 60px; }
+  .projects { padding: 110px 60px; }
   .projects-inner { max-width: 1200px; margin: 0 auto; }
 
-  .section-label { color: var(--accent2); font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+  .section-label { color: var(--accent2); font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; margin-bottom: 14px; }
   .section-title {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(36px, 4vw, 56px);
+    font-size: clamp(38px, 4.5vw, 60px);
     font-weight: 700;
-    letter-spacing: -1.5px;
-    margin-bottom: 60px;
-    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+    line-height: 1.05;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 15px; font-weight: 300;
+    margin-bottom: 64px;
+    max-width: 500px;
   }
 
-  .projects-grid {
+  /* BENTO GRID */
+  .bento-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
   }
 
-  .project-card {
+  .bento-card {
     background: var(--card);
-    border-radius: 20px;
+    border-radius: 24px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.06);
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s, border-color 0.35s;
     position: relative;
-    group: true;
+    cursor: pointer;
   }
-  .project-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 32px 64px rgba(0,0,0,0.4);
-    border-color: var(--border);
+  .bento-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    border-color: rgba(124,58,237,0.3);
   }
 
-  .project-preview {
-    height: 220px;
-    position: relative;
+  /* Расположение карточек в сетке */
+  .bento-card:nth-child(1) { grid-column: span 7; }
+  .bento-card:nth-child(2) { grid-column: span 5; }
+  .bento-card:nth-child(3) { grid-column: span 5; }
+  .bento-card:nth-child(4) { grid-column: span 7; }
+
+  /* Превью — РЕАЛЬНЫЕ СКРИНШОТЫ */
+  .card-screenshot {
+    width: 100%;
+    height: 260px;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 64px;
+    position: relative;
   }
-  .project-preview::after {
+  .card-screenshot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .bento-card:hover .card-screenshot img { transform: scale(1.05); }
+
+  /* Оверлей на скриншоте */
+  .card-screenshot::after {
     content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, var(--card) 100%);
+  }
+
+  /* Кнопка "Открыть" поверх скриншота */
+  .card-open-btn {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 50%, var(--card));
-  }
-
-  .preview-psycho { background: linear-gradient(135deg, #1a0a2e, #2d1b4e); }
-  .preview-cats   { background: linear-gradient(135deg, #0a1628, #1a2d4e); }
-  .preview-fitness { background: linear-gradient(135deg, #1a0a00, #2d1500); }
-  .preview-xmas   { background: linear-gradient(135deg, #1a0a0a, #2d1515); }
-
-  /* Анимированные превью */
-  .preview-psycho .preview-emoji { animation: float 3s ease-in-out infinite; }
-  .preview-cats .preview-emoji   { animation: float 3s ease-in-out infinite 0.5s; }
-  .preview-fitness .preview-emoji { animation: float 3s ease-in-out infinite 1s; }
-  .preview-xmas .preview-emoji   { animation: float 3s ease-in-out infinite 1.5s; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-
-  /* Декоративные кружочки в превью */
-  .preview-deco {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.15;
-  }
-
-  .project-body { padding: 28px 28px 24px; }
-
-  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .project-tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 12px;
+    top: 16px; right: 16px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: white;
+    font-size: 12px; font-weight: 600;
+    padding: 8px 16px;
     border-radius: 100px;
+    text-decoration: none;
+    z-index: 2;
+    transition: background 0.2s, border-color 0.2s;
     letter-spacing: 0.5px;
   }
-  .tag-purple { background: rgba(124,58,237,0.15); color: var(--accent2); border: 1px solid rgba(124,58,237,0.2); }
+  .card-open-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+  .card-body { padding: 24px 28px 28px; }
+
+  .card-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-tag {
+    font-size: 10px; font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag-purple { background: rgba(124,58,237,0.15); color: var(--accent2); border: 1px solid rgba(124,58,237,0.25); }
   .tag-pink   { background: rgba(236,72,153,0.12); color: var(--pink); border: 1px solid rgba(236,72,153,0.2); }
   .tag-cyan   { background: rgba(6,182,212,0.12); color: var(--cyan); border: 1px solid rgba(6,182,212,0.2); }
   .tag-gold   { background: rgba(234,179,8,0.12); color: #eab308; border: 1px solid rgba(234,179,8,0.2); }
 
-  .project-name {
+  .card-name {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 20px; font-weight: 700;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
   }
-  .project-desc { color: var(--muted); font-size: 14px; line-height: 1.6; font-weight: 300; margin-bottom: 20px; }
+  .card-desc { color: var(--muted); font-size: 13px; line-height: 1.65; font-weight: 300; margin-bottom: 20px; }
 
-  .project-link {
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     color: var(--accent2);
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 13px; font-weight: 700;
     letter-spacing: 0.5px;
     transition: gap 0.2s;
   }
-  .project-link:hover { gap: 12px; }
-  .project-link::after { content: '→'; }
+  .card-link:hover { gap: 10px; }
+  .card-link::after { content: '→'; }
+
+  /* ЦЕНА на карточке */
+  .card-price-badge {
+    background: rgba(124,58,237,0.12);
+    border: 1px solid rgba(124,58,237,0.2);
+    color: var(--accent2);
+    font-size: 11px; font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* БЛОК ЦЕНЫ */
+  .pricing { padding: 110px 60px; background: var(--bg2); }
+  .pricing-inner { max-width: 1000px; margin: 0 auto; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .price-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 24px;
+    padding: 40px 36px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .price-card:hover { transform: translateY(-6px); box-shadow: 0 32px 64px rgba(0,0,0,0.4); }
+  .price-card.featured {
+    border-color: rgba(124,58,237,0.4);
+    background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(168,85,247,0.05));
+    box-shadow: 0 0 60px rgba(124,58,237,0.1);
+  }
+
+  .price-badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 18px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .price-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .price-amount {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 52px; font-weight: 700;
+    letter-spacing: -2px;
+    margin: 20px 0 8px;
+    line-height: 1;
+  }
+  .price-amount span { font-size: 22px; color: var(--muted); font-weight: 400; }
+  .price-desc { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 28px; }
+
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .price-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: rgba(255,255,255,0.7);
+  }
+  .price-features li::before {
+    content: '✓';
+    width: 20px; height: 20px;
+    background: rgba(124,58,237,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  .price-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .price-btn-outline {
+    border: 1px solid rgba(255,255,255,0.12);
+    color: white;
+  }
+  .price-btn-outline:hover { border-color: var(--accent2); background: rgba(124,58,237,0.08); }
+  .price-btn-filled {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    box-shadow: 0 0 32px rgba(124,58,237,0.4);
+  }
+  .price-btn-filled:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(124,58,237,0.6); }
 
   /* ABOUT */
-  .about { padding: 100px 60px; background: var(--bg2); }
+  .about { padding: 110px 60px; }
   .about-inner {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 80px;
+    gap: 90px;
     align-items: center;
   }
 
   .about-photo-wrap { position: relative; }
   .about-photo {
-    width: 280px;
-    height: 340px;
-    border-radius: 20px;
+    width: 300px; height: 370px;
+    border-radius: 24px;
     overflow: hidden;
-    border: 2px solid var(--border);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    border: 1px solid rgba(124,58,237,0.25);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
   }
   .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-  /* Плашки вокруг фото */
   .about-float {
     position: absolute;
-    background: var(--card);
+    background: rgba(19,19,31,0.95);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 16px;
+    border-radius: 14px;
+    padding: 12px 18px;
     font-size: 12px;
     white-space: nowrap;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
   }
-  .about-float-1 { top: -16px; right: -40px; }
-  .about-float-2 { bottom: 40px; left: -50px; }
-  .about-float .float-num { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent2); }
-  .about-float .float-label { color: var(--muted); font-size: 11px; }
+  .about-float-1 { top: -18px; right: -50px; }
+  .about-float-2 { bottom: 50px; left: -55px; }
+  .about-float .float-num { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent2); }
+  .about-float .float-label { color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-  .about-text .section-title { margin-bottom: 20px; }
-  .about-text p { color: var(--muted); font-size: 15px; line-height: 1.8; font-weight: 300; margin-bottom: 16px; }
-  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-text .section-title { margin-bottom: 24px; }
+  .about-text p { color: var(--muted); font-size: 15px; line-height: 1.85; font-weight: 300; margin-bottom: 18px; }
+  .about-text p strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* BENTO МИНИ — факты обо мне */
+  .about-bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .about-bento-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 20px 18px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .about-bento-item:hover { border-color: var(--border); }
+  .about-bento-item .bento-num { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: var(--accent2); line-height: 1; }
+  .about-bento-item .bento-label { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.4; }
 
   .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .skill {
-    background: rgba(124,58,237,0.08);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
+    background: rgba(124,58,237,0.07);
+    border: 1px solid rgba(124,58,237,0.15);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px; font-weight: 600;
     padding: 8px 18px;
     border-radius: 8px;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    letter-spacing: 0.3px;
   }
-  .skill:hover { background: rgba(124,58,237,0.18); border-color: var(--accent2); }
+  .skill:hover { background: rgba(124,58,237,0.18); border-color: var(--accent2); color: white; }
 
   /* CONTACT */
-  .contact { padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+  .contact { padding: 120px 60px; text-align: center; position: relative; overflow: hidden; }
   .contact::before {
     content: '';
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    width: 700px; height: 700px;
-    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%);
     border-radius: 50%;
     pointer-events: none;
   }
+  .contact-eyebrow {
+    display: inline-block;
+    color: var(--accent2);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+  }
   .contact h2 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(40px, 5vw, 72px);
+    font-size: clamp(44px, 5.5vw, 80px);
     font-weight: 700;
-    letter-spacing: -2px;
-    line-height: 1.1;
+    letter-spacing: -2.5px;
+    line-height: 1.0;
     margin-bottom: 20px;
     position: relative;
   }
@@ -525,29 +721,48 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  .contact-sub { color: var(--muted); font-size: 16px; font-weight: 300; margin-bottom: 48px; position: relative; }
+  .contact-sub { color: var(--muted); font-size: 16px; font-weight: 300; margin-bottom: 56px; position: relative; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
 
-  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.08);
-    color: var(--text);
-    text-decoration: none;
-    padding: 16px 28px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  /* КАРТОЧКИ КОНТАКТОВ */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
   }
-  .contact-link:hover { border-color: var(--accent2); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(124,58,237,0.2); }
-  .contact-link .link-icon { font-size: 20px; }
+  .contact-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s, border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); border-color: var(--border); }
+  .contact-card .c-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .c-tg   { background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.2); }
+  .c-mail { background: rgba(236,72,153,0.12); border: 1px solid rgba(236,72,153,0.2); }
+  .c-phone { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.2); }
+  .c-gh   { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+  .contact-card .c-label { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .contact-card .c-value { font-size: 13px; font-weight: 700; color: white; text-align: center; }
 
   /* FOOTER */
   footer {
-    background: #080808;
+    background: #050508;
     border-top: 1px solid rgba(255,255,255,0.04);
     padding: 32px 60px;
     display: flex;
@@ -556,46 +771,60 @@
     flex-wrap: wrap;
     gap: 16px;
   }
-  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; }
+  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
   .footer-logo span { color: var(--accent2); }
-  .footer-copy { color: rgba(255,255,255,0.2); font-size: 12px; }
+  .footer-copy { color: rgba(255,255,255,0.15); font-size: 12px; }
 
   /* ANIMATIONS */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(28px); }
+    from { opacity: 0; transform: translateY(32px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal-left.visible { opacity: 1; transform: translateX(0); }
-  .reveal-right { opacity: 0; transform: translateX(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal-right.visible { opacity: 1; transform: translateX(0); }
 
   /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .bento-card:nth-child(1),
+    .bento-card:nth-child(2),
+    .bento-card:nth-child(3),
+    .bento-card:nth-child(4) { grid-column: span 6; }
+  }
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     nav.scrolled { padding: 12px 24px; }
     .hero { padding: 100px 24px 60px; }
     .hero-inner { grid-template-columns: 1fr; }
     .hero-photos { flex-direction: row; justify-content: center; }
-    .hero-photo-main { width: 180px; height: 220px; }
-    .hero-photo-small { width: 140px; height: 140px; }
+    .hero-photo-main { width: 190px; height: 240px; }
+    .hero-photo-small { width: 150px; height: 150px; }
     .projects { padding: 70px 24px; }
-    .projects-grid { grid-template-columns: 1fr; }
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-card:nth-child(n) { grid-column: span 1; }
+    .pricing { padding: 70px 24px; }
+    .pricing-grid { grid-template-columns: 1fr; }
     .about { padding: 70px 24px; }
     .about-inner { grid-template-columns: 1fr; }
     .about-photo-wrap { display: flex; justify-content: center; }
     .about-float-1 { right: -20px; }
     .about-float-2 { left: -20px; }
+    .about-bento { grid-template-columns: repeat(3, 1fr); }
     .contact { padding: 70px 24px; }
+    .contact-grid { grid-template-columns: repeat(2, 1fr); }
     footer { padding: 24px; flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .about-bento { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
 <body>
 
-<!-- КУРСОР -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 
@@ -603,7 +832,8 @@
 <nav id="navbar">
   <a href="#" class="nav-logo">EO<span>.</span></a>
   <div class="nav-links">
-    <a href="#projects">Проекты</a>
+    <a href="#projects">Работы</a>
+    <a href="#pricing">Цены</a>
     <a href="#about">Обо мне</a>
     <a href="#contact" class="nav-btn">Написать</a>
   </div>
@@ -615,6 +845,7 @@
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
   <div class="hero-grid-bg"></div>
+  <div class="hero-line"></div>
 
   <div class="hero-inner">
     <div class="hero-content">
@@ -625,19 +856,30 @@
       <h1>
         Екатерина<br>
         <span class="name-accent">Онищенко</span>
-        <span class="line2">Frontend разработчик</span>
+        <span class="line2">Frontend разработчик · Лендинги</span>
       </h1>
       <p class="hero-desc">
-        Создаю <strong>лендинги и сайты</strong>, которые приятно смотреть и удобно использовать.
-        Чистый код, красивый дизайн, внимание к деталям — от идеи до готового сайта.
+        Делаю сайты, которые <strong>продают и нравятся</strong>. Чистый код, красивый дизайн, сдача за 2–3 дня — без воды и затянутых правок.
       </p>
+      <div class="hero-bullets">
+        <div class="hero-bullet"><div class="check">✓</div> Лендинг от 3 900 ₽ — готов за 2–3 дня</div>
+        <div class="hero-bullet"><div class="check">✓</div> Адаптив под телефон, анимации, форма заявки</div>
+        <div class="hero-bullet"><div class="check">✓</div> Размещение на бесплатном хостинге в подарок</div>
+      </div>
       <div class="hero-btns">
         <a href="#projects" class="btn-glow">Смотреть работы</a>
         <a href="#contact" class="btn-border">Написать мне</a>
       </div>
+      <div class="hero-social-proof">
+        <div class="proof-avatars">
+          <div class="proof-avatar">😊</div>
+          <div class="proof-avatar">🌸</div>
+          <div class="proof-avatar">💼</div>
+        </div>
+        <div class="proof-text"><strong>4 проекта</strong> уже в интернете<br>и клиенты довольны</div>
+      </div>
     </div>
 
-    <!-- ФОТО -->
     <div class="hero-photos">
       <div class="hero-photo-main">
         <img src="20250119_100500.jpg" alt="Екатерина Онищенко">
@@ -655,111 +897,161 @@
 
 <!-- TICKER -->
 <div class="ticker">
-  <div class="ticker-inner" id="ticker">
-    <div class="ticker-item"><span>✦</span> HTML</div>
-    <div class="ticker-item"><span>✦</span> CSS</div>
+  <div class="ticker-inner">
+    <div class="ticker-item"><span>✦</span> HTML5</div>
+    <div class="ticker-item"><span>✦</span> CSS3</div>
     <div class="ticker-item"><span>✦</span> JavaScript</div>
     <div class="ticker-item"><span>✦</span> Адаптивная вёрстка</div>
     <div class="ticker-item"><span>✦</span> Анимации</div>
     <div class="ticker-item"><span>✦</span> GitHub Pages</div>
-    <div class="ticker-item"><span>✦</span> Лендинги</div>
-    <div class="ticker-item"><span>✦</span> UI/UX</div>
-    <div class="ticker-item"><span>✦</span> HTML</div>
-    <div class="ticker-item"><span>✦</span> CSS</div>
+    <div class="ticker-item"><span>✦</span> Лендинги под ключ</div>
+    <div class="ticker-item"><span>✦</span> UI / UX</div>
+    <div class="ticker-item"><span>✦</span> HTML5</div>
+    <div class="ticker-item"><span>✦</span> CSS3</div>
     <div class="ticker-item"><span>✦</span> JavaScript</div>
     <div class="ticker-item"><span>✦</span> Адаптивная вёрстка</div>
     <div class="ticker-item"><span>✦</span> Анимации</div>
     <div class="ticker-item"><span>✦</span> GitHub Pages</div>
-    <div class="ticker-item"><span>✦</span> Лендинги</div>
-    <div class="ticker-item"><span>✦</span> UI/UX</div>
+    <div class="ticker-item"><span>✦</span> Лендинги под ключ</div>
+    <div class="ticker-item"><span>✦</span> UI / UX</div>
   </div>
 </div>
 
 <!-- PROJECTS -->
 <section class="projects" id="projects">
   <div class="projects-inner">
-    <div class="section-label">Мои работы</div>
-    <h2 class="section-title reveal">Проекты,<br>которыми горжусь</h2>
+    <div class="section-label">Примеры моих работ</div>
+    <h2 class="section-title reveal">Мои сайты,<br> работают</h2>
+    <p class="section-sub reveal">Каждый проект — с нуля, под задачу клиента. Нажмите на карточку, чтобы открыть живой сайт.</p>
 
-    <div class="projects-grid">
+    <div class="bento-grid">
 
       <!-- Психолог -->
-      <div class="project-card reveal">
-        <div class="project-preview preview-psycho">
-          <div class="preview-deco" style="width:200px;height:200px;background:#7c3aed;top:-60px;right:-60px;"></div>
-          <div class="preview-deco" style="width:120px;height:120px;background:#a855f7;bottom:-30px;left:20px;"></div>
-          <span class="preview-emoji">🧠</span>
+      <div class="bento-card reveal">
+        <div class="card-screenshot">
+          <img src="1пс.jpg" alt="Лендинг психолога">
+          <a href="https://ekonihenko.github.io/psychologist-demo/" target="_blank" class="card-open-btn">↗ Открыть сайт</a>
         </div>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="project-tag tag-purple">HTML/CSS</span>
-            <span class="project-tag tag-pink">Анимации</span>
-            <span class="project-tag tag-cyan">Адаптив</span>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="card-tag tag-purple">HTML/CSS</span>
+            <span class="card-tag tag-pink">Анимации</span>
+            <span class="card-tag tag-cyan">Адаптив</span>
           </div>
-          <div class="project-name">Психолог — лендинг</div>
-          <div class="project-desc">Мягкий дизайн для специалиста-психолога. Форма записи, блок услуг, отзывы и плавные анимации появления.</div>
-          <a href="https://ekonihenko.github.io/psychologist-demo/" target="_blank" class="project-link">Открыть сайт</a>
+          <div class="card-name">Психолог — лендинг</div>
+          <div class="card-desc">Мягкий дизайн для специалиста. Форма записи, блок услуг, отзывы, плавные анимации появления.</div>
+          <div class="card-footer">
+            <a href="https://ekonihenko.github.io/psychologist-demo/" target="_blank" class="card-link">Смотреть живой сайт</a>
+            <span class="card-price-badge">от 3 900 ₽</span>
+          </div>
         </div>
       </div>
 
       <!-- Мейн-куны -->
-      <div class="project-card reveal">
-        <div class="project-preview preview-cats">
-          <div class="preview-deco" style="width:180px;height:180px;background:#06b6d4;top:-50px;left:-50px;"></div>
-          <div class="preview-deco" style="width:100px;height:100px;background:#0ea5e9;bottom:-20px;right:30px;"></div>
-          <span class="preview-emoji">🐱</span>
+      <div class="bento-card reveal">
+        <div class="card-screenshot">
+          <img src="4 м.jpg" alt="Питомник мейн-кунов">
+          <a href="https://ekonihenko.github.io/maine-coon-demo/" target="_blank" class="card-open-btn">↗ Открыть сайт</a>
         </div>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="project-tag tag-cyan">HTML/CSS</span>
-            <span class="project-tag tag-purple">JavaScript</span>
-            <span class="project-tag tag-cyan">Галерея</span>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="card-tag tag-gold">Тёплый дизайн</span>
+            <span class="card-tag tag-purple">JavaScript</span>
           </div>
-          <div class="project-name">Питомник мейн-кунов</div>
-          <div class="project-desc">Элегантный сайт для питомника. Галерея котят, информация о породе, форма бронирования и красивая типографика.</div>
-          <a href="https://ekonihenko.github.io/maine-coon-demo/" target="_blank" class="project-link">Открыть сайт</a>
+          <div class="card-name">Питомник мейн-кунов</div>
+          <div class="card-desc">Элегантный сайт с галереей котят, формой бронирования и красивой типографикой.</div>
+          <div class="card-footer">
+            <a href="https://ekonihenko.github.io/maine-coon-demo/" target="_blank" class="card-link">Смотреть живой сайт</a>
+            <span class="card-price-badge">от 3 900 ₽</span>
+          </div>
         </div>
       </div>
 
       <!-- Фитнес -->
-      <div class="project-card reveal">
-        <div class="project-preview preview-fitness">
-          <div class="preview-deco" style="width:200px;height:200px;background:#f97316;top:-60px;right:-40px;"></div>
-          <div class="preview-deco" style="width:130px;height:130px;background:#ef4444;bottom:-30px;left:10px;"></div>
-          <span class="preview-emoji">💪</span>
+      <div class="bento-card reveal">
+        <div class="card-screenshot">
+          <img src="3тр.jpg" alt="Фитнес-тренер">
+          <a href="https://ekonihenko.github.io/fitness-demo/" target="_blank" class="card-open-btn">↗ Открыть сайт</a>
         </div>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="project-tag tag-gold">Тёмная тема</span>
-            <span class="project-tag tag-pink">Анимации</span>
-            <span class="project-tag tag-purple">JavaScript</span>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="card-tag tag-gold">Тёмная тема</span>
+            <span class="card-tag tag-pink">Анимации</span>
           </div>
-          <div class="project-name">Фитнес-тренер Алина</div>
-          <div class="project-desc">Дерзкий тёмный дизайн с оранжевым акцентом. Счётчики статистики, параллакс, анимированные карточки услуг.</div>
-          <a href="https://ekonihenko.github.io/fitness-demo/" target="_blank" class="project-link">Открыть сайт</a>
+          <div class="card-name">Фитнес-тренер Алина</div>
+          <div class="card-desc">Дерзкий тёмный дизайн с оранжевым акцентом. Счётчики, параллакс, карточки услуг.</div>
+          <div class="card-footer">
+            <a href="https://ekonihenko.github.io/fitness-demo/" target="_blank" class="card-link">Смотреть живой сайт</a>
+            <span class="card-price-badge">от 5 500 ₽</span>
+          </div>
         </div>
       </div>
 
       <!-- Игрушки -->
-      <div class="project-card reveal">
-        <div class="project-preview preview-xmas">
-          <div class="preview-deco" style="width:180px;height:180px;background:#c9933a;top:-50px;left:-40px;"></div>
-          <div class="preview-deco" style="width:120px;height:120px;background:#f2c4ce;bottom:-20px;right:20px;"></div>
-          <span class="preview-emoji">🎄</span>
+      <div class="bento-card reveal">
+        <div class="card-screenshot">
+          <img src="2 игр.jpg" alt="Зимняя сказка">
+          <a href="https://ekonihenko.github.io/xmas-demo/" target="_blank" class="card-open-btn">↗ Открыть сайт</a>
         </div>
-        <div class="project-body">
-          <div class="project-tags">
-            <span class="project-tag tag-gold">Праздничный</span>
-            <span class="project-tag tag-pink">Анимации</span>
-            <span class="project-tag tag-cyan">Галерея</span>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="card-tag tag-pink">Праздничный</span>
+            <span class="card-tag tag-cyan">Галерея</span>
           </div>
-          <div class="project-name">Зимняя сказка — игрушки</div>
-          <div class="project-desc">Нежный праздничный лендинг для мастера ёлочных украшений. Падающие снежинки, галерея работ, форма заказа.</div>
-          <a href="https://ekonihenko.github.io/xmas-demo/" target="_blank" class="project-link">Открыть сайт</a>
+          <div class="card-name">Зимняя сказка — игрушки</div>
+          <div class="card-desc">Нежный праздничный лендинг. Снежинки, галерея работ, форма заказа.</div>
+          <div class="card-footer">
+            <a href="https://ekonihenko.github.io/xmas-demo/" target="_blank" class="card-link">Смотреть живой сайт</a>
+            <span class="card-price-badge">от 5 500 ₽</span>
+          </div>
         </div>
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label">Стоимость</div>
+    <h2 class="section-title reveal">Прозрачные цены —<br>никаких сюрпризов</h2>
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-name">Старт</div>
+        <div class="price-amount">3 900 <span>₽</span></div>
+        <div class="price-desc">Всё необходимое для старта — аккуратно, быстро, по делу.</div>
+        <ul class="price-features">
+          <li>До 5 блоков</li>
+          <li>Адаптив под телефон</li>
+          <li>Анимации появления</li>
+          <li>Форма заявки</li>
+          <li>Размещение на GitHub Pages</li>
+          <li>Срок — 2–3 дня</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-outline">Заказать</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="price-badge">🔥 Популярный</div>
+        <div class="price-name">Бизнес</div>
+        <div class="price-amount">5 500 <span>₽</span></div>
+        <div class="price-desc">Полноценный продающий лендинг с эффектами и дополнительными секциями.</div>
+        <ul class="price-features">
+          <li>До 8 блоков</li>
+          <li>Адаптив под телефон</li>
+          <li>Продвинутые анимации</li>
+          <li>Галерея / слайдер</li>
+          <li>Форма заявки</li>
+          <li>Помощь с доменом</li>
+          <li>Срок — 2–3 дня</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-filled">Заказать</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:28px;">Предоплата 50% · Остаток после сдачи · Правки согласуем заранее</p>
   </div>
 </section>
 
@@ -772,7 +1064,7 @@
       </div>
       <div class="about-float about-float-1">
         <div class="float-num">4</div>
-        <div class="float-label">проекта в портфолио</div>
+        <div class="float-label">проекта в сети</div>
       </div>
       <div class="about-float about-float-2">
         <div class="float-num">2–3</div>
@@ -784,8 +1076,24 @@
       <div class="section-label">Обо мне</div>
       <h2 class="section-title">Привет, я Катя 👋</h2>
       <p>Занимаюсь созданием лендингов и сайтов. Люблю, когда всё выглядит <strong>красиво и работает чётко</strong> — от первого экрана до кнопки заявки.</p>
-      <p>Изучила HTML, CSS и JavaScript самостоятельно — через Udemy, YouTube и практику. Каждый проект делаю с нуля, под конкретного клиента и его задачу.</p>
-      <p>Работаю быстро: <strong>лендинг за 2–3 дня</strong>, всегда на связи, правки согласую до начала работы.</p>
+      <p>Изучила HTML, CSS и JavaScript самостоятельно — через Udemy, YouTube и практику. Каждый проект делаю с нуля, <strong>под конкретного клиента и его задачу</strong>.</p>
+      <p>Работаю быстро, всегда на связи, правки согласую <strong>до начала работы</strong> — чтобы не было сюрпризов.</p>
+
+      <div class="about-bento">
+        <div class="about-bento-item">
+          <div class="bento-num">4</div>
+          <div class="bento-label">готовых проекта</div>
+        </div>
+        <div class="about-bento-item">
+          <div class="bento-num">2–3</div>
+          <div class="bento-label">дня на сайт</div>
+        </div>
+        <div class="about-bento-item">
+          <div class="bento-num">50%</div>
+          <div class="bento-label">предоплата</div>
+        </div>
+      </div>
+
       <div class="skills-grid">
         <span class="skill">HTML5</span>
         <span class="skill">CSS3</span>
@@ -802,14 +1110,30 @@
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
+  <div class="contact-eyebrow reveal">Связаться</div>
   <h2 class="reveal">Есть проект?<br><span>Давайте сделаем!</span></h2>
-  <p class="contact-sub reveal">Напишите — обсудим детали и стоимость</p>
-  <div class="contact-links reveal">
-    <a href="https://t.me/ekonihenko" target="_blank" class="contact-link">
-      <span class="link-icon">✈️</span> Telegram @ekonihenko
+  <p class="contact-sub reveal">Напишите любым удобным способом — отвечу быстро, обсудим детали и стоимость без лишних слов</p>
+
+  <div class="contact-grid reveal">
+    <a href="https://t.me/katrinka28i" target="_blank" class="contact-card">
+      <div class="c-icon c-tg">✈️</div>
+      <div class="c-label">Telegram</div>
+      <div class="c-value">@katrinka28i</div>
     </a>
-    <a href="https://ekonihenko.github.io" target="_blank" class="contact-link">
-      <span class="link-icon">🐙</span> GitHub
+    <a href="mailto:ek.onihenko@gmail.com" class="contact-card">
+      <div class="c-icon c-mail">📧</div>
+      <div class="c-label">Email</div>
+      <div class="c-value">ek.onihenko@gmail.com</div>
+    </a>
+    <a href="tel:+79269645967" class="contact-card">
+      <div class="c-icon c-phone">📞</div>
+      <div class="c-label">Телефон / WhatsApp</div>
+      <div class="c-value">+7 926 964-59-67</div>
+    </a>
+    <a href="https://github.com/ekonihenko" target="_blank" class="contact-card">
+      <div class="c-icon c-gh">🐙</div>
+      <div class="c-label">GitHub</div>
+      <div class="c-value">ekonihenko</div>
     </a>
   </div>
 </section>
@@ -817,50 +1141,44 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">EO<span>.</span></div>
-  <div class="footer-copy">© 2026 Екатерина Онищенко · Веб-разработка</div>
+  <div class="footer-copy">© 2026 Екатерина Онищенко · Веб-разработка · Лендинги под ключ</div>
 </footer>
 
 <script>
-  // Кастомный курсор
+  // Курсор
   const cursor = document.getElementById('cursor');
   const dot = document.getElementById('cursorDot');
   let mx = 0, my = 0, cx = 0, cy = 0;
-
   document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
-    dot.style.left = mx + 'px';
-    dot.style.top = my + 'px';
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
   });
-
   function animateCursor() {
-    cx += (mx - cx) * 0.12;
-    cy += (my - cy) * 0.12;
-    cursor.style.left = cx + 'px';
-    cursor.style.top = cy + 'px';
+    cx += (mx - cx) * 0.12; cy += (my - cy) * 0.12;
+    cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px';
     requestAnimationFrame(animateCursor);
   }
   animateCursor();
-
-  document.querySelectorAll('a, button, .project-card, .skill').forEach(el => {
+  document.querySelectorAll('a, button, .bento-card, .skill, .price-card, .contact-card').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
   });
 
-  // Navbar scroll
+  // Navbar
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
   });
 
-  // Reveal on scroll
+  // Reveal
   const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
   const observer = new IntersectionObserver(entries => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
   reveals.forEach(el => observer.observe(el));
 </script>
 </body>
