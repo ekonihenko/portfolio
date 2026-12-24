@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Екатерина Онищенко — веб-разработчик</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #141414;
+    --card: #1a1a1a;
+    --accent: #7c3aed;
+    --accent2: #a855f7;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: rgba(124,58,237,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
+
+  /* КАСТОМНЫЙ КУРСОР */
+  .cursor {
+    width: 22px; height: 22px;
+    border: 2px solid var(--accent2);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.2s, height 0.2s, border-color 0.2s, background 0.2s;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 5px; height: 5px;
+    background: white;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+  .cursor.hovered {
+    width: 48px; height: 48px;
+    border-color: var(--pink);
+    background: rgba(236,72,153,0.1);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(20px);
+    padding: 14px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-btn {
+    background: var(--accent) !important;
+    color: white !important;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-btn:hover { background: var(--accent2) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  /* Градиентные пятна */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: blobMove 8s ease-in-out infinite;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: 100px; animation-delay: 0s; }
+  .blob-2 { width: 350px; height: 350px; background: var(--pink); bottom: 0; right: 300px; animation-delay: 2s; }
+  .blob-3 { width: 300px; height: 300px; background: var(--cyan); top: 200px; right: 50px; animation-delay: 4s; }
+  @keyframes blobMove {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  /* Сетка */
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,58,237,0.12);
+    border: 1px solid var(--border);
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+  .hero-tag .dot {
+    width: 7px; height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s forwards;
+  }
+  .hero h1 .name-accent {
+    background: linear-gradient(135deg, var(--accent2), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero h1 .line2 { color: var(--muted); font-weight: 300; display: block; font-size: 0.75em; letter-spacing: -1px; margin-top: 4px; }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn-glow {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    padding: 15px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 32px rgba(124,58,237,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  .btn-glow:hover::before { left: 100%; }
+  .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(124,58,237,0.6); }
+
+  .btn-border {
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text);
+    padding: 15px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-border:hover { border-color: var(--accent2); background: rgba(124,58,237,0.08); }
+
+  /* ФОТО В ГЕРОЕ */
+  .hero-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeLeft 0.8s 0.6s forwards;
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-photo-main {
+    width: 260px;
+    height: 320px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,58,237,0.1);
+  }
+  .hero-photo-main img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .hero-photo-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(13,13,13,0.4));
+  }
+
+  .hero-photo-small {
+    width: 200px;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(236,72,153,0.3);
+    align-self: flex-end;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .hero-photo-small img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  /* Бейдж на фото */
+  .photo-badge {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    z-index: 2;
+    font-size: 12px;
+  }
+  .photo-badge .badge-num { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent2); line-height: 1; }
+  .photo-badge .badge-label { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  /* SKILLS TICKER */
+  .ticker {
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    gap: 48px;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ticker-item span { color: var(--accent2); font-size: 16px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* PROJECTS */
+  .projects { padding: 100px 60px; }
+  .projects-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label { color: var(--accent2); font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 60px;
+    line-height: 1.1;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    group: true;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4);
+    border-color: var(--border);
+  }
+
+  .project-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+  .project-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, var(--card));
+  }
+
+  .preview-psycho { background: linear-gradient(135deg, #1a0a2e, #2d1b4e); }
+  .preview-cats   { background: linear-gradient(135deg, #0a1628, #1a2d4e); }
+  .preview-fitness { background: linear-gradient(135deg, #1a0a00, #2d1500); }
+  .preview-xmas   { background: linear-gradient(135deg, #1a0a0a, #2d1515); }
+
+  /* Анимированные превью */
+  .preview-psycho .preview-emoji { animation: float 3s ease-in-out infinite; }
+  .preview-cats .preview-emoji   { animation: float 3s ease-in-out infinite 0.5s; }
+  .preview-fitness .preview-emoji { animation: float 3s ease-in-out infinite 1s; }
+  .preview-xmas .preview-emoji   { animation: float 3s ease-in-out infinite 1.5s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Декоративные кружочки в превью */
+  .preview-deco {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  .project-body { padding: 28px 28px 24px; }
+
+  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .project-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+  .tag-purple { background: rgba(124,58,237,0.15); color: var(--accent2); border: 1px solid rgba(124,58,237,0.2); }
+  .tag-pink   { background: rgba(236,72,153,0.12); color: var(--pink); border: 1px solid rgba(236,72,153,0.2); }
+  .tag-cyan   { background: rgba(6,182,212,0.12); color: var(--cyan); border: 1px solid rgba(6,182,212,0.2); }
+  .tag-gold   { background: rgba(234,179,8,0.12); color: #eab308; border: 1px solid rgba(234,179,8,0.2); }
+
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .project-desc { color: var(--muted); font-size: 14px; line-height: 1.6; font-weight: 300; margin-bottom: 20px; }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 12px; }
+  .project-link::after { content: '→'; }
+
+  /* ABOUT */
+  .about { padding: 100px 60px; background: var(--bg2); }
+  .about-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-photo-wrap { position: relative; }
+  .about-photo {
+    width: 280px;
+    height: 340px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  /* Плашки вокруг фото */
+  .about-float {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 12px;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+  }
+  .about-float-1 { top: -16px; right: -40px; }
+  .about-float-2 { bottom: 40px; left: -50px; }
+  .about-float .float-num { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent2); }
+  .about-float .float-label { color: var(--muted); font-size: 11px; }
+
+  .about-text .section-title { margin-bottom: 20px; }
+  .about-text p { color: var(--muted); font-size: 15px; line-height: 1.8; font-weight: 300; margin-bottom: 16px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .skill {
+    background: rgba(124,58,237,0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 8px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill:hover { background: rgba(124,58,237,0.18); border-color: var(--accent2); }
+
+  /* CONTACT */
+  .contact { padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .contact h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .contact h2 span {
+    background: linear-gradient(135deg, var(--accent2), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .contact-sub { color: var(--muted); font-size: 16px; font-weight: 300; margin-bottom: 48px; position: relative; }
+
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent2); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(124,58,237,0.2); }
+  .contact-link .link-icon { font-size: 20px; }
+
+  /* FOOTER */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; }
+  .footer-logo span { color: var(--accent2); }
+  .footer-copy { color: rgba(255,255,255,0.2); font-size: 12px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-photos { flex-direction: row; justify-content: center; }
+    .hero-photo-main { width: 180px; height: 220px; }
+    .hero-photo-small { width: 140px; height: 140px; }
+    .projects { padding: 70px 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .about { padding: 70px 24px; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-photo-wrap { display: flex; justify-content: center; }
+    .about-float-1 { right: -20px; }
+    .about-float-2 { left: -20px; }
+    .contact { padding: 70px 24px; }
+    footer { padding: 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- КУРСОР -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">EO<span>.</span></a>
+  <div class="nav-links">
+    <a href="#projects">Проекты</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact" class="nav-btn">Написать</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <div class="dot"></div>
+        Открыта к новым проектам
+      </div>
+      <h1>
+        Екатерина<br>
+        <span class="name-accent">Онищенко</span>
+        <span class="line2">Frontend разработчик</span>
+      </h1>
+      <p class="hero-desc">
+        Создаю <strong>лендинги и сайты</strong>, которые приятно смотреть и удобно использовать.
+        Чистый код, красивый дизайн, внимание к деталям — от идеи до готового сайта.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-glow">Смотреть работы</a>
+        <a href="#contact" class="btn-border">Написать мне</a>
+      </div>
+    </div>
+
+    <!-- ФОТО -->
+    <div class="hero-photos">
+      <div class="hero-photo-main">
+        <img src="20250119_100500.jpg" alt="Екатерина Онищенко">
+        <div class="photo-badge">
+          <div class="badge-num">4</div>
+          <div class="badge-label">проекта</div>
+        </div>
+      </div>
+      <div class="hero-photo-small">
+        <img src="photo_2026-03-03_13-14-07.jpg" alt="Екатерина Онищенко">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <div class="ticker-item"><span>✦</span> HTML</div>
+    <div class="ticker-item"><span>✦</span> CSS</div>
+    <div class="ticker-item"><span>✦</span> JavaScript</div>
+    <div class="ticker-item"><span>✦</span> Адаптивная вёрстка</div>
+    <div class="ticker-item"><span>✦</span> Анимации</div>
+    <div class="ticker-item"><span>✦</span> GitHub Pages</div>
+    <div class="ticker-item"><span>✦</span> Лендинги</div>
+    <div class="ticker-item"><span>✦</span> UI/UX</div>
+    <div class="ticker-item"><span>✦</span> HTML</div>
+    <div class="ticker-item"><span>✦</span> CSS</div>
+    <div class="ticker-item"><span>✦</span> JavaScript</div>
+    <div class="ticker-item"><span>✦</span> Адаптивная вёрстка</div>
+    <div class="ticker-item"><span>✦</span> Анимации</div>
+    <div class="ticker-item"><span>✦</span> GitHub Pages</div>
+    <div class="ticker-item"><span>✦</span> Лендинги</div>
+    <div class="ticker-item"><span>✦</span> UI/UX</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="projects-inner">
+    <div class="section-label">Мои работы</div>
+    <h2 class="section-title reveal">Проекты,<br>которыми горжусь</h2>
+
+    <div class="projects-grid">
+
+      <!-- Психолог -->
+      <div class="project-card reveal">
+        <div class="project-preview preview-psycho">
+          <div class="preview-deco" style="width:200px;height:200px;background:#7c3aed;top:-60px;right:-60px;"></div>
+          <div class="preview-deco" style="width:120px;height:120px;background:#a855f7;bottom:-30px;left:20px;"></div>
+          <span class="preview-emoji">🧠</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-purple">HTML/CSS</span>
+            <span class="project-tag tag-pink">Анимации</span>
+            <span class="project-tag tag-cyan">Адаптив</span>
+          </div>
+          <div class="project-name">Психолог — лендинг</div>
+          <div class="project-desc">Мягкий дизайн для специалиста-психолога. Форма записи, блок услуг, отзывы и плавные анимации появления.</div>
+          <a href="https://ekonihenko.github.io/psychologist-demo/" target="_blank" class="project-link">Открыть сайт</a>
+        </div>
+      </div>
+
+      <!-- Мейн-куны -->
+      <div class="project-card reveal">
+        <div class="project-preview preview-cats">
+          <div class="preview-deco" style="width:180px;height:180px;background:#06b6d4;top:-50px;left:-50px;"></div>
+          <div class="preview-deco" style="width:100px;height:100px;background:#0ea5e9;bottom:-20px;right:30px;"></div>
+          <span class="preview-emoji">🐱</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-cyan">HTML/CSS</span>
+            <span class="project-tag tag-purple">JavaScript</span>
+            <span class="project-tag tag-cyan">Галерея</span>
+          </div>
+          <div class="project-name">Питомник мейн-кунов</div>
+          <div class="project-desc">Элегантный сайт для питомника. Галерея котят, информация о породе, форма бронирования и красивая типографика.</div>
+          <a href="https://ekonihenko.github.io/maine-coon-demo/" target="_blank" class="project-link">Открыть сайт</a>
+        </div>
+      </div>
+
+      <!-- Фитнес -->
+      <div class="project-card reveal">
+        <div class="project-preview preview-fitness">
+          <div class="preview-deco" style="width:200px;height:200px;background:#f97316;top:-60px;right:-40px;"></div>
+          <div class="preview-deco" style="width:130px;height:130px;background:#ef4444;bottom:-30px;left:10px;"></div>
+          <span class="preview-emoji">💪</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-gold">Тёмная тема</span>
+            <span class="project-tag tag-pink">Анимации</span>
+            <span class="project-tag tag-purple">JavaScript</span>
+          </div>
+          <div class="project-name">Фитнес-тренер Алина</div>
+          <div class="project-desc">Дерзкий тёмный дизайн с оранжевым акцентом. Счётчики статистики, параллакс, анимированные карточки услуг.</div>
+          <a href="https://ekonihenko.github.io/fitness-demo/" target="_blank" class="project-link">Открыть сайт</a>
+        </div>
+      </div>
+
+      <!-- Игрушки -->
+      <div class="project-card reveal">
+        <div class="project-preview preview-xmas">
+          <div class="preview-deco" style="width:180px;height:180px;background:#c9933a;top:-50px;left:-40px;"></div>
+          <div class="preview-deco" style="width:120px;height:120px;background:#f2c4ce;bottom:-20px;right:20px;"></div>
+          <span class="preview-emoji">🎄</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag tag-gold">Праздничный</span>
+            <span class="project-tag tag-pink">Анимации</span>
+            <span class="project-tag tag-cyan">Галерея</span>
+          </div>
+          <div class="project-name">Зимняя сказка — игрушки</div>
+          <div class="project-desc">Нежный праздничный лендинг для мастера ёлочных украшений. Падающие снежинки, галерея работ, форма заказа.</div>
+          <a href="https://ekonihenko.github.io/xmas-demo/" target="_blank" class="project-link">Открыть сайт</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-photo-wrap reveal-left">
+      <div class="about-photo">
+        <img src="photo_2026-03-03_13-14-07.jpg" alt="Екатерина Онищенко">
+      </div>
+      <div class="about-float about-float-1">
+        <div class="float-num">4</div>
+        <div class="float-label">проекта в портфолио</div>
+      </div>
+      <div class="about-float about-float-2">
+        <div class="float-num">2–3</div>
+        <div class="float-label">дня на лендинг</div>
+      </div>
+    </div>
+
+    <div class="about-text reveal-right">
+      <div class="section-label">Обо мне</div>
+      <h2 class="section-title">Привет, я Катя 👋</h2>
+      <p>Занимаюсь созданием лендингов и сайтов. Люблю, когда всё выглядит <strong>красиво и работает чётко</strong> — от первого экрана до кнопки заявки.</p>
+      <p>Изучила HTML, CSS и JavaScript самостоятельно — через Udemy, YouTube и практику. Каждый проект делаю с нуля, под конкретного клиента и его задачу.</p>
+      <p>Работаю быстро: <strong>лендинг за 2–3 дня</strong>, всегда на связи, правки согласую до начала работы.</p>
+      <div class="skills-grid">
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Анимации</span>
+        <span class="skill">Адаптивная вёрстка</span>
+        <span class="skill">GitHub Pages</span>
+        <span class="skill">Figma (базово)</span>
+        <span class="skill">Формы обратной связи</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="reveal">Есть проект?<br><span>Давайте сделаем!</span></h2>
+  <p class="contact-sub reveal">Напишите — обсудим детали и стоимость</p>
+  <div class="contact-links reveal">
+    <a href="https://t.me/ekonihenko" target="_blank" class="contact-link">
+      <span class="link-icon">✈️</span> Telegram @ekonihenko
+    </a>
+    <a href="https://ekonihenko.github.io" target="_blank" class="contact-link">
+      <span class="link-icon">🐙</span> GitHub
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EO<span>.</span></div>
+  <div class="footer-copy">© 2026 Екатерина Онищенко · Веб-разработка</div>
+</footer>
+
+<script>
+  // Кастомный курсор
+  const cursor = document.getElementById('cursor');
+  const dot = document.getElementById('cursorDot');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+  });
+
+  function animateCursor() {
+    cx += (mx - cx) * 0.12;
+    cy += (my - cy) * 0.12;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button, .project-card, .skill').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
